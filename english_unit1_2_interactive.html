@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Practice • Unit 1–2</title>
+<style>
+:root{--bg:#f6fbff;--card:#fff;--ink:#25324a;--accent:#5b8def;--good:#2e9d68;--bad:#e05b62;--soft:#eaf2ff}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#f7fbff,#fff7f0);color:var(--ink)}
+.wrap{max-width:850px;margin:auto;padding:22px}.top{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 10px 30px #26364b12;margin-bottom:18px}.top h1{margin:0 0 6px;font-size:28px}.top p{margin:4px 0;color:#61708a}.bar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:14px}.progress{height:10px;background:#e8edf5;border-radius:99px;overflow:hidden;flex:1}.progress>div{height:100%;background:var(--accent);width:0;transition:.3s}.score{font-weight:700;white-space:nowrap}.card{background:var(--card);border-radius:24px;padding:24px;box-shadow:0 10px 30px #26364b12}.tag{display:inline-block;background:var(--soft);color:#4776c9;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700;margin-bottom:12px}.q{font-size:23px;font-weight:700;line-height:1.35;margin:4px 0 18px}.visual{height:210px;border-radius:20px;background:#f7f9fc;display:flex;align-items:center;justify-content:center;margin-bottom:20px;overflow:hidden}.emoji{font-size:110px}.family{font-size:88px;display:flex;gap:12px;align-items:center}.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opt{border:2px solid #e3e9f2;background:white;border-radius:16px;padding:15px 16px;font-size:18px;font-weight:700;text-align:left;cursor:pointer;transition:.15s}.opt:hover{border-color:#9ab7ef;transform:translateY(-1px)}.opt:disabled{cursor:default}.correct{border-color:var(--good)!important;background:#edf9f2!important}.wrong{border-color:var(--bad)!important;background:#fff0f1!important}.feedback{min-height:28px;margin-top:16px;font-weight:700}.next{margin-top:16px;width:100%;border:0;border-radius:16px;padding:15px;background:var(--accent);color:white;font-size:17px;font-weight:700;cursor:pointer;display:none}.result{text-align:center}.result h2{font-size:32px;margin:8px}.restart{border:0;border-radius:16px;padding:14px 22px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;cursor:pointer}.small{font-size:13px;color:#77839a;margin-top:15px}
+@media(max-width:600px){.options{grid-template-columns:1fr}.q{font-size:20px}.visual{height:175px}.emoji{font-size:90px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="top">
+    <h1>English Practice: Unit 1–2</h1>
+    <p>Toys • Yes, it is / No, it isn't • Family members • He / She</p>
+    <div class="bar"><div class="progress"><div id="prog"></div></div><div class="score" id="score">Score: 0</div></div>
+  </section>
+  <section class="card" id="game"></section>
+</div>
+<script>
+const qs=[
+{u:'Unit 1 • Toys',img:'🎈',q:'Is it a balloon?',opts:['Yes, it is.','No, it isn’t.'],a:0,fb:['Great! The picture is a balloon.','Look at the picture again. It is a balloon.']},
+{u:'Unit 1 • Toys',img:'🪁',q:'Is it a cake?',opts:['Yes, it is.','No, it isn’t.'],a:1,fb:['Look at the picture again. It is a kite, not a cake.','Correct! It is a kite, so the answer is No, it isn’t.']},
+{u:'Unit 1 • Toys',img:'🎁',q:'What is it?',opts:['A gift','A ball'],a:0,fb:['Correct! The picture shows a gift.','Look carefully at the picture.']},
+{u:'Unit 1 • Toys',img:'🧸',q:'Is it a teddy bear?',opts:['Yes, it is.','No, it isn’t.'],a:0,fb:['Correct! It is a teddy bear.','Look at the toy again. It is a teddy bear.']},
+{u:'Unit 1 • Toys',img:'🪀',q:'Is it a robot?',opts:['Yes, it is.','No, it isn’t.'],a:1,fb:['Look again. The picture is a yo-yo, not a robot.','Correct! It is not a robot.']},
+{u:'Unit 2 • Family',img:'👩',q:'Who is she?',opts:['Mom','Dad','Brother','Grandpa'],a:0,fb:['Correct! She is mom.','Dad is a male family member.','Brother is a male family member.','Grandpa is a male family member.']},
+{u:'Unit 2 • Family',img:'👨',q:'Who is he?',opts:['Sister','Dad','Grandma','Aunt'],a:1,fb:['Sister is female.','Correct! He is dad.','Grandma is female.','Aunt is female.']},
+{u:'Unit 2 • Family',img:'👦',q:'He is my _____.',opts:['brother','sister','mom','grandma'],a:0,fb:['Correct! Brother is a male family member.','Sister is female.','Mom is female.','Grandma is female.']},
+{u:'Unit 2 • Family',img:'👧',q:'She is my _____.',opts:['uncle','grandpa','sister','brother'],a:2,fb:['Uncle is male.','Grandpa is male.','Correct! Sister is a female family member.','Brother is male.']},
+{u:'Unit 2 • Family',img:'👵',q:'Who is she?',opts:['Grandma','Grandpa','Uncle','Brother'],a:0,fb:['Correct! She is grandma.','Grandpa is male.','Uncle is male.','Brother is male.']},
+{u:'Unit 2 • Family',img:'👴',q:'Who is he?',opts:['Grandma','Aunt','Grandpa','Sister'],a:2,fb:['Grandma is female.','Aunt is female.','Correct! He is grandpa.','Sister is female.']},
+{u:'Unit 2 • Family',img:'👩',q:'Choose the correct sentence.',opts:['He is my mom.','She is my mom.','He is my dad.','She is my brother.'],a:1,fb:['Mom is female, so use she.','Correct! She matches a female family member: mom.','Dad is male, but the picture shows a woman.','Brother is male, so this does not match.']},
+{u:'Unit 2 • Family',img:'👨',q:'Choose the correct sentence.',opts:['She is my dad.','He is my dad.','She is my sister.','He is my grandma.'],a:1,fb:['Dad is male, so use he.','Correct! He matches a male family member: dad.','Sister is female and the picture is a man.','Grandma is female.']},
+{u:'Unit 1 • Toys',img:'⚽',q:'Is it a ball?',opts:['Yes, it is.','No, it isn’t.'],a:0,fb:['Correct! The picture is a ball.','Look again. The picture is a ball.']},
+{u:'Unit 2 • Family',img:'👩‍👧',q:'Who is she?',opts:['Mom','Brother','Grandpa','Uncle'],a:0,fb:['Correct! She is mom.','Brother is male.','Grandpa is male.','Uncle is male.']}
+];
+let i=0,score=0,answered=false;
+function render(){
+ const x=qs[i]; answered=false;
+ document.getElementById('prog').style.width=((i)/qs.length*100)+'%';
+ document.getElementById('score').textContent='Score: '+score;
+ document.getElementById('game').innerHTML=`<div class="tag">${x.u} • Question ${i+1} of ${qs.length}</div><div class="visual"><div class="emoji">${x.img}</div></div><div class="q">${x.q}</div><div class="options">${x.opts.map((o,k)=>`<button class="opt" onclick="choose(${k})">${String.fromCharCode(65+k)}. ${o}</button>`).join('')}</div><div class="feedback" id="fb"></div><button class="next" id="next" onclick="next()">${i===qs.length-1?'See My Score':'Next Question'}</button><div class="small">Tap one answer. You will get feedback right away.</div>`;
+}
+function choose(k){if(answered)return;answered=true;const x=qs[i],bs=document.querySelectorAll('.opt');bs.forEach(b=>b.disabled=true);bs[k].classList.add(k===x.a?'correct':'wrong');if(k===x.a){score++;document.getElementById('score').textContent='Score: '+score;}else bs[x.a].classList.add('correct');document.getElementById('fb').textContent=x.fb[k];document.getElementById('next').style.display='block';}
+function next(){if(i<qs.length-1){i++;render()}else result()}
+function result(){document.getElementById('prog').style.width='100%';document.getElementById('game').innerHTML=`<div class="result"><div class="tag">Finished</div><h2>Great job!</h2><p>You got <strong>${score}</strong> out of <strong>${qs.length}</strong>.</p><p>${score>=13?'Excellent!':score>=10?'Good work!':'Let’s practice Unit 1–2 again!'}</p><button class="restart" onclick="i=0;score=0;render()">Try Again</button></div>`;}
+render();
+</script>
+</body></html>
